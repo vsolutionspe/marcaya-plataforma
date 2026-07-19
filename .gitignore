@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.env
+
+# Credenciales — NUNCA subir a GitHub
+CREDENCIALES*.md
+supabase.txt
+
+# Documentos internos de negocio — NUNCA públicos:
+# contienen RUC, costos, márgenes, nombres de clientes y telefonos de terceros
+CONTEXTO*.md
+APRENDIZAJES_Y_RUTA.md
+GUIA_VENTAS.md
+GUIA_PRECIOS.md
+EMPIEZA_AQUI.md
+MEJORAS.md
+CONTRATO_CLIENTE.md
+Marcaya_*.pdf
+Marcaya_*.pptx
+
+# Inventario y cualquier base/resultado suelto (datos privados, NUNCA a GitHub)
+inventario/
+*.xlsx
+*.csv
+*.zip
+*.log
+clasificado/
+
+# Datos de clientes — NUNCA subir a GitHub (privacidad)
+baseee.xlsx
+baseee_*.xlsx
+baseee_*.csv
+*_categorizada.xlsx
+*_vicidial.csv
+salidas/
