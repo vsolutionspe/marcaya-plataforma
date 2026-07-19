@@ -32,7 +32,8 @@ import requests, io, zipfile, re
 # ===================== CONFIGURACION =====================
 STEVE_USER   = os.environ["STEVE_USER"]
 STEVE_PASS   = os.environ["STEVE_PASS"]
-STEVE_URL    = "https://api.numberportabilitylookup.com/npl"
+# URL del proveedor de datos: se configura por variable de entorno (no se publica).
+STEVE_URL    = os.environ.get("DATA_API_URL", "")
 BATCH        = 100     # numeros por llamada a Steve (maximo 100)
 
 # Valor por defecto solo para la pantalla de acceso (antes de iniciar sesion).
@@ -2143,7 +2144,7 @@ PAGINA_ADMIN = """
       <span class="text-secondary" style="font-size:13px;">lookups restantes (estimado)</span>
     </div>
     {% if creditos.restantes|float < creditos.umbral|float %}
-      <p style="color:var(--warning); font-size:13px; margin:0 0 12px;">⚠️ Créditos bajos. Recarga en numberportabilitylookup.com → "Add lookup credit" antes de que se agoten.</p>
+      <p style="color:var(--warning); font-size:13px; margin:0 0 12px;">⚠️ Créditos bajos. Recarga con el proveedor de datos antes de que se agoten.</p>
     {% endif %}
     <form method="post" action="/admin/creditos" class="fila-form">
       <div class="campo"><label>Sincronizar (poner el nº real de Steve)</label><input type="number" name="restantes" placeholder="ej. 100000"></div>
